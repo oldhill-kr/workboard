@@ -1145,7 +1145,7 @@ function initCalendar() {
       { id: "tasks", events: (info, ok) => {
           const out = [];
           for (const t of tasks.filter(t => (t.due || t.start || t.created) && visible(t) && (showAllDone() || isOpen(t)))) {
-            const title = t.title.replace(t.project + " - ", ""), color = projColor(t.project);
+            const title = t.title.startsWith(t.project + " - ") ? t.title : `${t.project} - ${t.title}`, color = projColor(t.project);  // 달력에는 프로젝트 이름도 같이 표기
             out.push({
               id: t.id, title, start: calStart(t), end: calEnd(t), allDay: true, editable: !!(t.due || t.start),
               classNames: ["task", t.due ? "" : "nodue", isLate(t) ? "late" : "", t.status === "완료" ? "done" : "", t.priority === "높음" ? "pri-hi" : t.priority === "낮음" ? "pri-lo" : ""],
