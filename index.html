@@ -1245,7 +1245,7 @@ function renderDrawer(t) {
   $("#drawer").innerHTML = `
     <div class="d-head"><span class="proj" style="color:${pc}">● ${esc(t.project)}</span>
       ${editingTitle ? `<div class="logrow" style="margin-top:6px"><input type="text" id="titleEdit" value="${esc(shortTitle(t))}" style="font-size:16px;font-weight:700"><button class="mini" data-tsave>저장</button><button class="mini" data-tcancel>취소</button></div>`
-        : `<h2>${esc(t.title)} <button class="mini icon" data-tedit title="업무 이름 고치기">✎</button></h2>`}
+        : `<h2>${esc(t.title)} <button class="mini icon" data-tedit title="업무 이름 고치기">✎</button> <button class="mini del" id="delTask" title="이 카드를 휴지통으로 보내기">🗑 ${chart ? "종목 삭제" : "카드 삭제"}</button></h2>`}
       ${t.people.length ? `<div style="color:var(--sub);font-size:12.5px;margin-top:4px">관련: ${t.people.map(esc).join(", ")}</div>` : ""}
       ${issuesFor(t).length ? `<button class="mini" data-iss-jump style="margin-top:6px">🐞 관련 이슈 ${issuesFor(t).length}건 보기</button>` : ""}
       <button class="d-close" data-close aria-label="닫기">×</button></div>
@@ -1283,7 +1283,7 @@ function renderDrawer(t) {
       ${issuesHTML(t)}
       <div class="note">${renderNote(t)}</div>
     </div>
-    <div class="d-foot">${t.obsidian ? `<a class="btn" href="${esc(t.obsidian)}">Obsidian에서 열기</a>` : ""}<button class="btn danger" id="delTask" style="margin-left:auto">${chart ? "종목 삭제" : "업무 삭제"}</button></div>`;
+    <div class="d-foot">${t.obsidian ? `<a class="btn" href="${esc(t.obsidian)}">Obsidian에서 열기</a>` : ""}</div>`;
 }
 /* 줄바꿈은 노트에 <br>로 저장해 글머리 한 줄을 유지한다 (옵시디언에서도 줄이 바뀌어 보인다) */
 function fromStore(s) { return String(s || "").replace(/<br\s*\/?>/gi, "\n"); }
